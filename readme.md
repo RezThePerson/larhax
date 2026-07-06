@@ -15,12 +15,12 @@ the hackathon orgs can scan the tags of the users and add them to the list of at
 
 ## Cost
 
-per wallet (asuming bulk order of 100+)
+per wallet (assuming bulk order of 100+)
 
 > NFC Tag: $0.77 ([NTAG 424 DNA](https://store.gototags.com/simple-nfc-inlay-ntag-424-dna-25-mm-circle/))
 >
 > printing: ~\$1.50 to ~\$2.50 (from local print shop)
 >
-> Minting Wallet: $0.0004 ([Transaction Fee in the Aptos network](https://aptosnetwork.com/apt-supply))
+> Minting Wallet + adding check in: ~$0.005 + ~$0.005 ([Fee in the Aptos network](https://aptos.dev/network/blockchain/gas-txn-fee))
 
 Total: `~$2.78`
