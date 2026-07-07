@@ -6,16 +6,16 @@ import (
 	"github.com/gorilla/mux"
 )
 
-// Initializes Mux Router and 
+// Initializes Mux Router and starts HTTP server.
 func InitRouter() {
 	// Creates new router using mux
 	r := mux.NewRouter()
 
-	// wallet viewing page
-	r.HandleFunc("/wallet/{id}", func(w http.ResponseWriter, r *http.Request) {
+	// HTTP routes handlers
 
-	})
+	// Wallet viewing page
+	r.HandleFunc("/wallet/{id}", _)
 
-	// serves using the standard http 
+	// serves using the standard http
 	http.ListenAndServe(":80", r)
 }
