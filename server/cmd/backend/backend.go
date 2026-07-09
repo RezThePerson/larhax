@@ -1,4 +1,4 @@
-package backend
+package main
 
 import (
 	"tangled.org/sillyrez.tngl.sh/larhax/backend/internal/http"
