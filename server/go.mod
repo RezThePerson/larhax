@@ -1,4 +1,4 @@
-module tangled.org/sillyrez.tngl.sh/larhax/backend
+module tangled.org/sillyrez.tngl.sh/larhax/server
 
 go 1.25.7
 

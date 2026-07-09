@@ -6,7 +6,7 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"tangled.org/sillyrez.tngl.sh/larhax/backend/internal/wallet/stamp"
+	"tangled.org/sillyrez.tngl.sh/larhax/server/internal/wallet/stamp"
 )
 
 // Initializes the Mux router, registers API routes, and starts the HTTP server.
