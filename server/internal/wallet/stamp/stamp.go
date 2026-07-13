@@ -21,7 +21,7 @@ func Stamp(w http.ResponseWriter, r *http.Request) {
 	json.NewDecoder(r.Body).Decode(&stampDetails)
 
 	// Convert the user's Soulbound wallet address into BCS bytes
-	walletAddressBytes, _ := bcs.Serialize(&stampDetails.WalletAddress)
+	walletAddressBytes, _ := bcs.Serialize(&stampDetails.WalletAddress.Address)
 
 	// Create our text string, then convert it into BCS bytes
 	ser := bcs.Serializer{}
@@ -31,5 +31,5 @@ func Stamp(w http.ResponseWriter, r *http.Request) {
 	// Build Payload
 	payload := BuildPayload(walletAddressBytes, eventNameBytes)
 
-	wallet.SubmitTxn(stampDetails.WalletAddress, payload)
+	wallet.SubmitTxn(&stampDetails.StamperAccount, payload)
 }

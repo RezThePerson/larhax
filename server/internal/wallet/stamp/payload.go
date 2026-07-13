@@ -11,7 +11,9 @@ func BuildPayload(
 	eventNameBytes []byte,
 ) aptos.TransactionPayload {
 
-	var contactAddress = os.Getenv("SMART_CONTACT_ADDRESS")
+	var contactAddressStr = os.Getenv("SMART_CONTACT_ADDRESS")
+	var contactAddress aptos.AccountAddress
+	contactAddress.ParseStringRelaxed(contactAddressStr)
 
 	payload := aptos.TransactionPayload{
 		Payload: &aptos.EntryFunction{
