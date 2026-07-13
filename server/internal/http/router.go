@@ -6,11 +6,16 @@ import (
 
 	"github.com/gorilla/mux"
 
+	"tangled.org/sillyrez.tngl.sh/larhax/server/internal/wallet"
 	"tangled.org/sillyrez.tngl.sh/larhax/server/internal/wallet/stamp"
 )
 
-// Initializes the Mux router, registers API routes, and starts the HTTP server.
+// InitRouter initialises the Aptos client, registers API routes, and starts
+// the HTTP server. It blocks until the server exits.
 func InitRouter() {
+	// Initialise the Aptos node client before we start accepting requests.
+	wallet.Init()
+
 	slog.Info("Initializing router and registering routes...")
 	r := mux.NewRouter()
 
@@ -24,3 +29,4 @@ func InitRouter() {
 		slog.Error("Failed to start HTTP server", "error", err)
 	}
 }
+
