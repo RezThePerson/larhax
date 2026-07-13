@@ -1,26 +1,15 @@
 # Larhax
 
-## Idea:
+**The Core Idea**
+Larhax is a physical passport/wallet containing an NFC tag that serves as proof for the events and hackathons you attend. Everything is backed up on the Aptos blockchain, ensuring your attendance record is permanent and impossible to fake.
 
-A passport like booklet, it would have 4 notable things:
+It is also a neat place to store all the stickers you collect along the way!
 
-1. printed info about the owner
-2. passport like imigration stamps areas but for stickers
-3. ability to be used to check in/out to hackathons (aka have a nfc readable tag to identify)
-4. ability to verify the hackathons the user attended
+**How It Actually Works**
 
-elaboration on the 4th one:
-
-the hackathon orgs can scan the tags of the users and add them to the list of attendes in a db. then people who scan the tags and are not orgs can open the website and check if the stickers are from the events and if its actualy attended
-
-## Cost
-
-per wallet (assuming bulk order of 100+)
-
-> NFC Tag: $0.77 ([NTAG 424 DNA](https://store.gototags.com/simple-nfc-inlay-ntag-424-dna-25-mm-circle/))
->
-> printing: ~\$1.50 to ~\$2.50 (from local print shop)
->
-> Minting Wallet + adding check in: ~$0.005 + ~$0.005 ([Fee in the Aptos network](https://aptos.dev/network/blockchain/gas-txn-fee))
-
-Total: `~$2.78`
+1. **Your Wallet:**
+You carry your wallet with you. The wallet's NFC tag contains an Aptos object that uses the SUN protocol. This object is "soulbound" to the tag (as well as to a single identifier of yours, such as your first name), which simply means it is permanently yours—you cannot sell it or give it away.
+2. **Getting Stamped at the Door:**
+Every event or hackathon has its own official account on the network. When you show up, the organizers scan your NFC tag with their phone. They use their official account to drop a digital "stamp" (a sub-object containing the event's details) into your wallet to prove you were there. They then lock this stamp so it can never be transferred out of your wallet.
+3. **Proving Your Experience:**
+A public website allows anyone to view your wallet and see the collection of events you have attended. If someone thinks you are lying about going to a specific hackathon, they can check the stamp and verify it using the event's actual account address.
