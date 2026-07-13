@@ -2,34 +2,47 @@ package stamp
 
 import (
 	"encoding/json"
+	"log/slog"
 	"net/http"
 
-	"github.com/aptos-labs/aptos-go-sdk"
-	"github.com/aptos-labs/aptos-go-sdk/bcs"
 	"tangled.org/sillyrez.tngl.sh/larhax/server/internal/wallet"
 )
 
-// POST API route to stamp a wallet
+// Stamp handles POST /api/stamp.
+// Expects: { walletAddress, eventName, organizerPrivateKey }
+// Returns: { txHash } or { error }
 func Stamp(w http.ResponseWriter, r *http.Request) {
-
-	// Getting data from POST request
-	var stampDetails struct {
-		WalletAddress  *aptos.Account `json:"walletAddress"`
-		StamperAccount aptos.Account  `json:"stamperAccount"`
-		EventName      string         `json:"eventName"`
+	var req struct {
+		WalletAddress       string `json:"walletAddress"`
+		EventName           string `json:"eventName"`
+		OrganizerPrivateKey string `json:"organizerPrivateKey"`
 	}
-	json.NewDecoder(r.Body).Decode(&stampDetails)
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid JSON body")
+		return
+	}
+	if req.WalletAddress == "" || req.EventName == "" || req.OrganizerPrivateKey == "" {
+		writeError(w, http.StatusBadRequest, "walletAddress, eventName, and organizerPrivateKey are required")
+		return
+	}
 
-	// Convert the user's Soulbound wallet address into BCS bytes
-	walletAddressBytes, _ := bcs.Serialize(&stampDetails.WalletAddress.Address)
+	txHash, err := wallet.IssueStamp(req.OrganizerPrivateKey, req.WalletAddress, req.EventName)
+	if err != nil {
+		slog.Error("stamp failed", "wallet", req.WalletAddress, "event", req.EventName, "error", err)
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
 
-	// Create our text string, then convert it into BCS bytes
-	ser := bcs.Serializer{}
-	ser.WriteString(stampDetails.EventName)
-	eventNameBytes := ser.ToBytes()
+	slog.Info("stamp issued", "txHash", txHash, "wallet", req.WalletAddress, "event", req.EventName)
+	writeJSON(w, http.StatusOK, map[string]string{"txHash": txHash})
+}
 
-	// Build Payload
-	payload := BuildPayload(walletAddressBytes, eventNameBytes)
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(v)
+}
 
-	wallet.SubmitTxn(&stampDetails.StamperAccount, payload)
+func writeError(w http.ResponseWriter, status int, msg string) {
+	writeJSON(w, status, map[string]string{"error": msg})
 }

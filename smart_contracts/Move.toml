@@ -1,0 +1,12 @@
+[package]
+name = "larhax"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+AptosFramework = { git = "https://github.com/aptos-labs/aptos-framework.git", subdir = "aptos-move/framework/aptos-framework", rev = "main" }
+
+[addresses]
+# Set this to your deployer account address at publish time:
+#   aptos move publish --named-addresses larhax=<your_address>
+larhax = "_"
